@@ -1,0 +1,20 @@
+{{- $src := .Path -}}
+{{- $url := urls.Parse $src -}}
+{{- if not (or $url.Scheme $url.Host) -}}
+  {{- $resource := .Page.Resources.Get $url.Path -}}
+  {{- if not $resource -}}
+    {{- with .Page.File -}}
+      {{- if strings.HasPrefix $url.Path (printf "%s.assets/" .BaseFileName) -}}
+        {{- with $.Page.Parent -}}
+          {{- $resource = .Resources.Get $url.Path -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $resource -}}
+    {{- $src = .RelPermalink -}}
+  {{- else -}}
+    {{- $src = $src | relURL -}}
+  {{- end -}}
+{{- end -}}
+{{- return $src -}}

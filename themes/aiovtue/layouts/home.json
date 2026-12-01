@@ -1,0 +1,15 @@
+{{- $index := slice -}}
+{{- range where site.RegularPages "Params.hiddenFromSearch" "!=" true -}}
+  {{- $path := .RelPermalink -}}
+  {{- $meta := dict "uri" $path "title" .Title "tags" .Params.tags "categories" .Params.categories "date" (.PublishDate.Format "2006-01-02") -}}
+  {{- with .Description -}}
+    {{- $index = $index | append (merge $meta (dict "content" . "objectID" $path)) -}}
+  {{- end -}}
+  {{- range $offset, $section := split .Content "<h2" -}}
+    {{- $text := replaceRE `\s+` " " ($section | plainify | htmlUnescape) | strings.TrimSpace -}}
+    {{- with $text -}}
+      {{- $index = $index | append (merge $meta (dict "content" (substr . 0 4000) "objectID" (printf "%s:%d:0" $path $offset))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

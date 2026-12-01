@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="sakura-page sakura-taxonomy-page">
+  {{ partial "page-header.html" . }}
+  <div class="sakura-page-content">
+    <ul>
+      {{ range .Pages }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+</article>
+{{ end }}

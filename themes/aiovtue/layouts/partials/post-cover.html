@@ -1,14 +1,14 @@
-{{- $page := . -}}
 {{- $cover := "" -}}
-{{- if ne $page.Params.cover false -}}
-  {{- $cover = strings.TrimSpace ($page.Params.cover | default "") -}}
+{{- if ne .Params.cover false -}}
+  {{- $cover = .Params.cover | default .Params.featuredImage | default "" -}}
   {{- if not $cover -}}
-    {{- $cover = $page.Site.Params.defaultCover -}}
+    {{- $cover = .Params.featuredImagePreview | default .Site.Params.defaultCover | default "" -}}
   {{- end -}}
-  {{- if and $cover (not (or (hasPrefix $cover "http://") (hasPrefix $cover "https://") (hasPrefix $cover "//"))) -}}
-    {{- if not (hasPrefix $cover "/") -}}
-      {{- $cover = printf "/%s" $cover -}}
-    {{- end -}}
+  {{- if and (not $cover) .IsHome -}}
+    {{- with .Site.Params.images -}}{{- $cover = index . 0 -}}{{- end -}}
+  {{- end -}}
+  {{- with $cover -}}
+    {{- $cover = partial "image-url.html" (dict "Page" $ "Path" (strings.TrimSpace .)) -}}
   {{- end -}}
 {{- end -}}
 {{- return $cover -}}

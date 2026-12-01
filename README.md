@@ -1,6 +1,16 @@
+# AIOVTUE 自用主题
+
+基于 AIOVTUE 维护的 SZY Notes 自用主题，保留上游 Git 历史与目录结构。主题代码位于 `themes/aiovtue/`，根目录保留上游示例站点。
+
+定制包括紧凑双列首页、键盘跳转入口、旧封面字段与同名 `.assets/` 图片兼容、RSS 和 Markdown 输出，以及搜索资源加载修正。分类和标签图表依赖随主题发布的 Apache ECharts 5.6.0 精简版，许可位于 `themes/aiovtue/static/vendor/echarts/`。
+
+博客通过 Hugo Modules 引用本仓库，并固定主题版本。主题更新时先合并上游变更、预览验证，再更新博客中的模块版本。文章、站点菜单、头像和首页插画由博客仓库维护。
+
+上游说明如下。
+
 # AIOVTUE Hugo 博客
 
-参考butterfly、sakura等，基于**Hugo** 的静态博客。
+参考 butterfly、sakura 等，基于 **Hugo** 的静态博客。
 欢迎前往示例网站参观：[AIOVTUE-XUE](https://daily.yybb.us)
 
 由于主题多次更新，各更新文档如下，有需要可以访问
@@ -12,11 +22,11 @@
 # 更新说明-1.5
 
 新增动态页面，双样式  
-文章新增画板（excalidraw）样式  
+文章新增画板 (excalidraw) 样式  
 文章新增画廊样式  
-文章新增MATH支持  
+文章新增 MATH 支持  
 文章新增视频格式支持  
-文章新增AI总结  
+文章新增 AI 总结  
 所有页面头图视频支持  
 新增番剧页面  
 新增看板娘组件  
@@ -27,26 +37,26 @@
 新增左下角音乐播放器  
 新增友链页朋友动态功能  
 新增字体大小自定义功能  
-新增移动端顶栏自动隐藏（手动开启）  
+新增移动端顶栏自动隐藏 (手动开启)  
 新增页脚出友链显示功能  
-留言页增加弹幕功能  
+留言页增加弹幕功能
 
-# 更新说明2.0
-新增主页文章列表样式-list模式，包含单双两种样式  
-优化站点显示样式-grid模式，即网格背景  
+# 更新说明 2.0
+新增主页文章列表样式-list 模式，包含单双两种样式  
+优化站点显示样式-grid 模式，即网格背景  
 优化音乐悬浮球收纳吸边  
-新增twikoo文章访问数量统计功能，在文章详情页顶部  
+新增 twikoo 文章访问数量统计功能，在文章详情页顶部  
 新增友链页面每个分组独立设置显示样式  
 新增周刊功能支持，需手动开启  
 修复文章详情页顶部文字和图标对不齐的问题  
-优化移动端card模式下显示样式  
+优化移动端 card 模式下显示样式  
 修复文章发布时间计算问题，时区问题，影响不大  
 优化页脚底部排列顺序  
 页脚增加分隔线  
 电脑端增加顶栏自动隐藏功能  
-电脑端顶栏增加固定（随页面移出屏幕）效果  
+电脑端顶栏增加固定 (随页面移出屏幕) 效果
 
-**首次运行请使用管理员身份打开powershell运行pnpm install**
+**首次运行请使用管理员身份打开 powershell 运行 pnpm install**
 
 ## 博客预览
 主页
@@ -70,7 +80,7 @@
 
 ## 环境要求
 
-- [Hugo Extended](https://gohugo.io/installation/)（推荐 0.120+，当前使用 0.163）
+- [Hugo Extended](https://gohugo.io/installation/) (推荐 0.120+，当前使用 0.163)
 
 验证安装：
 
@@ -82,9 +92,9 @@ hugo version
 
 ## 文章在哪里？
 
-**路径：** `content/posts/`
+**路径：**`content/posts/`
 
-每篇文章一个 `.md` 文件，文件名即 URL 别名（slug）。例如 `content/posts/memos-web.md` 对应 `/posts/memos-web/`。
+每篇文章一个 `.md` 文件，文件名即 URL 别名 (slug)。例如 `content/posts/memos-web.md` 对应 `/posts/memos-web/`。
 
 ### 新建文章
 
@@ -116,8 +126,8 @@ weight: 1                     # 可选，越小越靠前（置顶用）
 
 ### 编辑 / 删除文章
 
-- **编辑：** 直接改对应的 `content/posts/*.md`
-- **删除：** 删除该 `.md` 文件，然后执行 `npm run build`（会清理 `public/` 中的旧页面）
+- **编辑：**直接改对应的 `content/posts/*.md`
+- **删除：**删除该 `.md` 文件，然后执行 `npm run build` (会清理 `public/` 中的旧页面)
 
 ### 文章 Front Matter 字段说明
 
@@ -136,9 +146,9 @@ weight: 1                     # 可选，越小越靠前（置顶用）
 
 ## 页面在哪里？
 
-Hugo 中「页面」分两类：
+Hugo 中 “页面” 分两类：
 
-### 1. 独立页面（单文件）
+### 1。独立页面 (单文件)
 
 位于 `content/` 根目录，通过 front matter 的 `layout` 指定模板：
 
@@ -149,11 +159,11 @@ Hugo 中「页面」分两类：
 | `comment.md` | `/comment/` | `comment` | 留言页（Waline + 信封动画） |
 | `search.md` | `/search/` | `search` | 全文搜索页 |
 
-**编辑关于页：** 改 `content/about.md` 的 Markdown 正文即可。
+**编辑关于页：**改 `content/about.md` 的 Markdown 正文即可。
 
-**编辑友链：** 改 `data/links.yaml`（不是 `links.md`）。
+**编辑友链：**改 `data/links.yaml` (不是 `links.md`)。
 
-### 2. 栏目 / 列表页（目录 + `_index.md`）
+### 2。栏目 / 列表页 (目录 + `_index.md`)
 
 | 目录 | 访问路径 | 说明 |
 |------|----------|------|
@@ -164,7 +174,7 @@ Hugo 中「页面」分两类：
 
 分类页、标签详情页由 Hugo 根据文章 front matter **自动生成**，无需手动创建。
 
-### 3. 相册（特殊页面）
+### 3。相册 (特殊页面)
 
 ```
 content/gallery/
@@ -200,10 +210,10 @@ photos:
 ---
 ```
 
-### 3. 友链（特殊页面）
+### 3。友链 (特殊页面)
 友链公告文件位置：`themes/aiovtue/layouts/partials/friend-link-notice.html`
 
-### 4. 评论系统
+### 4。评论系统
 
 评论出现在**文章详情页**、**友链页**、**留言页**底部，在 `hugo.toml` 中配置。
 
@@ -216,7 +226,7 @@ photos:
 
 #### Waline
 
-1. 在 [Waline](https://waline.js.org/) 或托管平台（如 [HouLang 评论服务](https://waline.js.org/) 文档所列）创建站点，获得 **serverURL**。
+1. 在 [Waline](https://waline.js.org/) 或托管平台 (如 [HouLang 评论服务](https://waline.js.org/)文档所列) 创建站点，获得 **serverURL**。
 2. 填入 `hugo.toml`：
 
 ```toml
@@ -259,7 +269,7 @@ comment: false
 
 修改 `hugo.toml` 后，开发服务器会自动热重载；改 `static/` 文件后刷新浏览器即可。
 
-**重要：** 部署前确认 `hugo.toml` 顶部 `baseURL` 与线上域名一致（当前为 `https://da.yybb.us/`）。
+**重要：**部署前确认 `hugo.toml` 顶部 `baseURL` 与线上域名一致 (当前为 `https://da.yybb.us/`)。
 
 ---
 
@@ -284,7 +294,7 @@ pnpm dev
 - 改 `hugo.toml` / `data/links.yaml` → 自动生效
 - 按 `Ctrl+C` 停止服务器
 
-### 本地构建（模拟上线产物）
+### 本地构建 (模拟上线产物)
 
 ```bash
 pnpm build
@@ -292,7 +302,7 @@ pnpm build
 
 构建结果在 `public/` 目录。`--cleanDestinationDir` 会先清空旧文件，避免已删文章残留。
 
-本地预览构建结果（可选）：
+本地预览构建结果 (可选)：
 
 ```bash
 npx --yes serve public
@@ -301,7 +311,7 @@ npx --yes serve public
 
 ---
 
-## 云端部署（Cloudflare Pages）
+## 云端部署 (Cloudflare Pages)
 
 本站为纯静态站点，构建产物为 `public/` 目录，适合 [Cloudflare Pages](https://pages.cloudflare.com/)。
 
@@ -318,19 +328,19 @@ npx --yes serve public
 
 4. 保存并部署。首次成功后获得 `*.pages.dev` 预览地址。
 
-5. **绑定自定义域名：** Pages 项目 → **Custom domains** → 添加你的域名，按提示在 Cloudflare DNS 添加 CNAME。
+5. **绑定自定义域名：**Pages 项目 → **Custom domains** → 添加你的域名，按提示在 Cloudflare DNS 添加 CNAME。
 
 6. 确认 `hugo.toml` 中 `baseURL` 与最终访问域名一致，改完后重新部署。
 
-## 云端部署（vercel）
-直接选择hugo即可，依旧配置好了，正常会自己跳出来
-vercel新建项目，选择连接github，选择本项目，配置界面直接选hugo即可，如果失败的话，可以手动选择构建命令为`npm run build`, 输出目录`public`, 如何直接部署即可
+## 云端部署 (vercel)
+直接选择 hugo 即可，依旧配置好了，正常会自己跳出来
+vercel 新建项目，选择连接 github，选择本项目，配置界面直接选 hugo 即可，如果失败的话，可以手动选择构建命令为 `npm run build`，输出目录 `public`，如何直接部署即可
 
-## 云端部署（netlify）
-直接选择hugo即可，依旧配置好了，正常会自己跳出来
-netlify新建项目，选择连接github，选择本项目，配置界面直接选hugo即可，如果失败的话，可以手动选择构建命令为`npm run build`, 输出目录`public`, 如何直接部署即可
+## 云端部署 (netlify)
+直接选择 hugo 即可，依旧配置好了，正常会自己跳出来
+netlify 新建项目，选择连接 github，选择本项目，配置界面直接选 hugo 即可，如果失败的话，可以手动选择构建命令为 `npm run build`，输出目录 `public`，如何直接部署即可
 
-其实都是一样的啦，要么直接选hugo预设，要么手动输入构建命令和输出目录，一通百通~
+其实都是一样的啦，要么直接选 hugo 预设，要么手动输入构建命令和输出目录，一通百通~
 
 ## 常用命令速查
 

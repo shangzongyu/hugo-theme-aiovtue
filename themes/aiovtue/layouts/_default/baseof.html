@@ -1,14 +1,18 @@
-<!DOCTYPE html>
-<html lang="zh-CN" translate="no" class="notranslate{{ if .IsHome }} is-home has-home-layout{{ end }}{{ if eq (.Site.Params.hero.style | default `dot`) `grid` }} hero-style-grid{{ end }}{{ if eq .Kind `404` }} has-404-layout{{ end }}"{{ with site.Params.search }}{{ if .enable }} data-search-threshold="{{ default 0.35 .threshold }}"{{ end }}{{ end }}{{ partial "navbar-layout-attrs.html" . | safeHTMLAttr }}>
+<!doctype html>
+<html lang="{{ site.Language.Locale }}" class="notranslate{{ if .IsHome }} is-home has-home-layout{{ end }}{{ if eq (site.Params.hero.style | default `dot`) `grid` }} hero-style-grid{{ end }}{{ if eq .Kind `404` }} has-404-layout{{ end }}" translate="no"{{ with site.Params.search }}{{ if .enable }} data-search-threshold="{{ default 0.35 .threshold }}"{{ end }}{{ end }}{{ partial "navbar-layout-attrs.html" . | safeHTMLAttr }}>
 <head>
   {{- partial "head.html" . -}}
+  {{- with resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
 </head>
-<body class="notranslate{{ if default true .Site.Params.loader.enable }} sakura-loading{{ end }}" translate="no">
+<body class="notranslate{{ if site.Params.loader.enable }} sakura-loading{{ end }}{{ if eq (len site.Params.hero.urls) 1 }} has-single-hero-image{{ end }}" translate="no">
+  <a class="skip-link" href="#content">跳到正文</a>
   {{- partial "loader.html" . -}}
   {{- partial "navbar.html" . -}}
-  <div id="content" class="site-content">
+  <main id="content" class="site-content" tabindex="-1">
     {{- block "main" . }}{{- end }}
-  </div>
+  </main>
   {{- partial "footer.html" . -}}
   {{- partial "pjax-loader.html" . -}}
   {{- partial "search-modal.html" . -}}

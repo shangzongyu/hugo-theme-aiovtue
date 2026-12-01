@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="sakura-page sakura-taxonomy-page">
+  {{ partial "page-header.html" . }}
+  <div class="sakura-page-content">
+    {{ with .Data.Terms.ByCount }}
+    <ul>
+      {{ range . }}
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}（{{ .Count }}）</a></li>
+      {{ end }}
+    </ul>
+    {{ else }}
+    <p>暂无条目。</p>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

@@ -6,18 +6,7 @@
 {{- else -}}
 {{- $lower := lower $dest -}}
 {{- $isVideo := or (hasSuffix $lower ".mp4") (hasSuffix $lower ".webm") (hasSuffix $lower ".ogg") -}}
-{{- $src := $dest -}}
-{{- $parsed := urls.Parse $dest -}}
-{{- with .Page.Resources.GetMatch (printf "**/%s" $parsed.Path) -}}
-  {{- $src = .RelPermalink -}}
-{{- else -}}
-  {{- if not (or (hasPrefix $src "http://") (hasPrefix $src "https://") (hasPrefix $src "//")) -}}
-    {{- if not (hasPrefix $src "/") -}}
-      {{- $src = printf "/%s" $src -}}
-    {{- end -}}
-    {{- $src = $src | relURL -}}
-  {{- end -}}
-{{- end -}}
+{{- $src := partial "image-url.html" (dict "Page" .Page "Path" $dest) -}}
 {{- if $isVideo -}}
 <span class="sakura-markdown-media-wrap sakura-markdown-media-wrap--video">
   <video
@@ -33,11 +22,16 @@
   </button>
 </span>
 {{- else -}}
+{{- if .Title }}<figure>{{ end -}}
 <img
   src="{{ $src }}"
   alt="{{ $alt }}"
   loading="lazy"
   decoding="async"
 >
+{{- with .Title }}
+  <figcaption class="image-caption">{{ . }}</figcaption>
+</figure>
+{{- end -}}
 {{- end -}}
 {{- end -}}
