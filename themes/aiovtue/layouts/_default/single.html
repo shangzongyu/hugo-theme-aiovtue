@@ -1,6 +1,11 @@
 {{ define "main" }}
-{{- partial "toc-detect.html" . -}}
-{{- $hasToc := .Scratch.Get "hasToc" -}}
+{{- $toc := .TableOfContents -}}
+{{- if or (isset .Params "tocstartlevel") (isset .Params "tocendlevel") -}}
+  {{- $start := int (.Params.tocStartLevel | default 3) -}}
+  {{- $end := int (.Params.tocEndLevel | default 4) -}}
+  {{- $toc = .Fragments.ToHTML $start $end false -}}
+{{- end -}}
+{{- $hasToc := in $toc "<a " -}}
 <article class="sakura-page sakura-post sakura-post-page">
   {{- partial "post-header.html" . -}}
   <div class="sakura-triple-columns-base sakura-triple-columns{{ if not $hasToc }} sakura-triple-columns--no-toc{{ end }}">
@@ -21,7 +26,7 @@
     </div>
     {{ if $hasToc }}
     <aside class="sakura-aside sakura-post-toc">
-      {{- partial "toc.html" . -}}
+      {{- partial "toc.html" $toc -}}
     </aside>
     {{ end }}
   </div>

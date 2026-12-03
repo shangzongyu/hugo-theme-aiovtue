@@ -4679,65 +4679,44 @@ html.dark .sakura-copyright-signature {
   z-index: 1;
 }
 
-.sakura-toc #TableOfContents ul {
+.sakura-toc #TableOfContents :is(ul, ol) {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.sakura-toc #TableOfContents ul ul {
-  padding-left: 16px;
-}
-
-.sakura-toc #TableOfContents ul ul ul {
+.sakura-toc #TableOfContents li > :is(ul, ol) {
   padding-left: 13px;
 }
 
-.sakura-toc #TableOfContents ul ul ul ul {
-  padding-left: 12px;
-}
-
-.sakura-toc #TableOfContents > ul > li > ul {
-  padding-left: 13px;
-}
-
-.sakura-toc #TableOfContents li:empty,
-.sakura-toc #TableOfContents li:not(:has(> a)) {
-  display: none;
+.sakura-toc #TableOfContents li:not(:has(> a)) > :is(ul, ol) {
+  padding-left: 0;
 }
 
 .sakura-toc #TableOfContents a {
   display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  padding-block: 4px;
+  color: var(--sakura-color-text-deep);
   text-decoration: none;
   transition: color 0.25s ease;
 }
 
-.sakura-toc #TableOfContents a.toc-link--2 {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 30px;
-  color: var(--sakura-color-text-deep);
-}
-
-.sakura-toc #TableOfContents a.toc-link--3 {
-  font-size: 14px;
+.sakura-toc #TableOfContents :where(li:has(> a)) li > a {
   font-weight: 600;
-  line-height: 28px;
   color: var(--sakura-color-text);
 }
 
-.sakura-toc #TableOfContents a.toc-link--4 {
+.sakura-toc #TableOfContents :where(li:has(> a) li:has(> a)) li > a {
   font-size: 13px;
   font-weight: 500;
-  line-height: 27px;
   color: color-mix(in srgb, var(--sakura-color-text) 88%, var(--sakura-color-text-muted));
 }
 
-.sakura-toc #TableOfContents a:hover,
-.sakura-toc #TableOfContents a.active {
+.sakura-toc #TableOfContents li > a:is(:hover, .active) {
   color: var(--sakura-color-primary);
 }
 
